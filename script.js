@@ -1,50 +1,48 @@
-const header = document.querySelector('.site-header');
-const menuToggle = document.getElementById('menuToggle');
-const navMenu = document.getElementById('mainNav');
-const navLinks = document.querySelectorAll('.nav-links a');
+const services = [...document.querySelectorAll('.service')];
+const select = document.getElementById('service');
+const picked = document.getElementById('picked');
+const priceEl = document.getElementById('bookPrice');
+const timeEl = document.getElementById('bookTime');
 
-function onScroll() {
-  if (window.scrollY > 24) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
-  }
+function formatTime(mins) {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-onScroll();
-window.addEventListener('scroll', onScroll);
+function show(service) {
+  services.forEach((button) => button.setAttribute('aria-pressed', String(button === service)));
+  if (!service) {
+    picked.textContent = 'No service selected yet. Choose one from the menu, or pick it here.';
+    priceEl.textContent = '$0';
+    timeEl.textContent = '0 min';
+    return;
+  }
+  const from = service.dataset.from === '1' ? 'from ' : '';
+  picked.textContent = `${service.dataset.name}. ${service.querySelector('.service-note').textContent}.`;
+  priceEl.textContent = `${from}$${service.dataset.price}`;
+  timeEl.textContent = formatTime(Number(service.dataset.time));
+  select.value = service.dataset.name;
+}
 
-menuToggle.addEventListener('click', function () {
-  const isOpen = navMenu.classList.toggle('open');
-  menuToggle.classList.toggle('active', isOpen);
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-navLinks.forEach(function (link) {
-  link.addEventListener('click', function () {
-    navMenu.classList.remove('open');
-    menuToggle.classList.remove('active');
-    menuToggle.setAttribute('aria-expanded', 'false');
+services.forEach((button) => {
+  button.setAttribute('aria-pressed', 'false');
+  button.addEventListener('click', () => {
+    show(button);
+    document.getElementById('book').scrollIntoView();
   });
 });
 
-// Reveal elements once when they enter the viewport.
-const observer = new IntersectionObserver(
-  function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  {
-    threshold: 0.16,
-    rootMargin: '0px 0px -30px 0px'
-  }
-);
+select.addEventListener('change', () => {
+  show(services.find((button) => button.dataset.name === select.value) || null);
+});
 
-document.querySelectorAll('.fade-in').forEach(function (element, index) {
-  element.style.transitionDelay = Math.min(index * 45, 320) + 'ms';
-  observer.observe(element);
+const today = new Date();
+document.getElementById('day').min = [today.getFullYear(), today.getMonth() + 1, today.getDate()]
+  .map((n) => String(n).padStart(2, '0')).join('-');
+
+document.getElementById('bookForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  document.getElementById('status').textContent = 'This is a concept site, so nothing was sent. On a real salon site, this request would go to the studio.';
 });
