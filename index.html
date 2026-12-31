@@ -6,11 +6,11 @@
 <title>Velvet Hair Studio | Hair salon website concept by MO-WEBCO</title>
 <meta name="description" content="A concept website for a hair salon, with a priced menu, appointment times, and a booking request.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3eee4">
+<meta name="theme-color" content="#1c1612">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=velvet">
+<link rel="stylesheet" href="styles.css?v=velvet2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -26,25 +26,27 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="hero-copy">
-      <p class="kicker">Cuts, colour, and a finish you can repeat at home</p>
-      <h1>Hair that still looks like you on Thursday.</h1>
-      <p>Every price and time is on the menu. Pick a service, then send a request. This is a concept site, so nothing is booked from here.</p>
-      <a class="btn" href="#menu">See the menu</a>
-    </div>
-    <figure class="hero-photo">
+  <section class="band" id="top" aria-label="Salon photos">
+    <figure>
       <img src="images/cut.jpg" width="1200" height="780" alt="A stylist cutting wet dark hair with scissors and a comb" fetchpriority="high">
-      <figcaption>A cut starts with wet hair, so the shape is checked before it dries.</figcaption>
+      <figcaption>Wet cut, before the shape is dried</figcaption>
+    </figure>
+    <figure>
+      <img src="images/colour.jpg" width="1200" height="800" alt="A colourist painting lightener onto a section of hair laid on foil">
+      <figcaption>Highlights, section by section</figcaption>
+    </figure>
+    <figure>
+      <img src="images/waves.jpg" width="1200" height="1800" alt="Finished long waves with darker roots and warm copper ends">
+      <figcaption>Long waves, darker roots and warm ends</figcaption>
     </figure>
   </section>
 
   <section class="menu" id="menu">
-    <div class="section-head">
-      <h2>Menu</h2>
-      <p>Tap a service to put it on your request. Colour prices start here and are confirmed after a consultation.</p>
+    <div class="menu-intro">
+      <h1>The menu</h1>
+      <p>Every price and time is listed here. Tap a service to put it on your request. Colour prices start at the amount shown and are confirmed after a consultation. This is a concept site, so nothing is booked from here.</p>
     </div>
-    <div class="menu-list" role="list">
+    <div class="menu-list">
       <button class="service" type="button" data-name="Cut and finish" data-price="85" data-time="60" data-from="0">
         <span class="service-name">Cut and finish</span>
         <span class="service-note">Consultation, wash, cut, and blow-dry</span>
@@ -85,15 +87,8 @@
   </section>
 
   <section class="work" id="work">
-    <div class="section-head">
-      <h2>In the chair</h2>
-      <p>These photos show the work itself: cutting, colour, drying, and the finish.</p>
-    </div>
-    <div class="work-grid">
-      <figure>
-        <img src="images/colour.jpg" width="1200" height="800" alt="A colourist painting lightener onto a section of hair laid on foil" loading="lazy">
-        <figcaption>Highlights, section by section</figcaption>
-      </figure>
+    <h2>In the chair</h2>
+    <div class="work-strip">
       <figure>
         <img src="images/blowout.jpg" width="1400" height="2100" alt="A round brush and hair dryer smoothing a length of brown hair" loading="lazy">
         <figcaption>Blowout with a round brush</figcaption>
@@ -105,10 +100,6 @@
       <figure>
         <img src="images/curls.jpg" width="1400" height="933" alt="A stylist drying and lifting tight curls with a hair dryer" loading="lazy">
         <figcaption>Curls dried without stretching them straight</figcaption>
-      </figure>
-      <figure class="work-wide">
-        <img src="images/waves.jpg" width="1200" height="1800" alt="Finished long waves with darker roots and warm copper ends" loading="lazy">
-        <figcaption>Long waves, with darker roots and warm ends</figcaption>
       </figure>
       <figure>
         <img src="images/finish.jpg" width="1400" height="935" alt="A stylist blow-drying short grey curls while the client sits in the chair" loading="lazy">
@@ -128,11 +119,9 @@
   </section>
 
   <section class="book" id="book">
-    <div>
-      <h2>Request a time</h2>
-      <p id="picked">No service selected yet. Choose one from the menu, or pick it here.</p>
-      <p class="book-total"><span id="bookPrice">$0</span> <span id="bookTime">0 min</span></p>
-    </div>
+    <h2>Request a time</h2>
+    <p id="picked">No service selected yet. Choose one from the menu, or pick it here.</p>
+    <p class="book-total"><span id="bookPrice">$0</span> <span id="bookTime">0 min</span></p>
     <form id="bookForm">
       <label for="service">Service</label>
       <select id="service" name="service" required>
@@ -160,6 +149,6 @@
   <p>Velvet Hair Studio is a concept website, not a real salon. Designed and built by <a href="https://mowebco.org/">MO-WEBCO</a>. Photos from Pexels.</p>
 </footer>
 
-<script src="script.js?v=velvet"></script>
+<script src="script.js?v=velvet2"></script>
 </body>
 </html>
